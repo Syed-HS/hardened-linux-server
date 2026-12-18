@@ -1,0 +1,13 @@
+[Unit]
+Description=Periodic Server Health Logger Service
+After=network.target
+
+[Service]
+Type=simple
+User=opsadmin
+ExecStart=/bin/bash -c 'while true; do /usr/local/bin/server-monitor.sh; sleep 300; done'
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
